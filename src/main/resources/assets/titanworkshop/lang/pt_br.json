@@ -1,4 +1,12 @@
 {
   "item.titanworkshop.titan_watch": "Relógio Titã",
-  "entity.titanworkshop.titan": "Titã"
+  "entity.titanworkshop.titan": "Titã",
+  "config.titanworkshop.title": "Configurações do Titan Workshop",
+  "config.titanworkshop.steering.camera": "Direção: seguir a câmera",
+  "config.titanworkshop.steering.keys": "Direção: teclas A/D",
+  "config.titanworkshop.drive_speed": "Velocidade: %s%%",
+  "config.titanworkshop.turn_speed": "Velocidade de giro: %s",
+  "config.titanworkshop.keys": "Controles...",
+  "key.titanworkshop.call": "Chamar o Titã",
+  "key.category.titanworkshop.main": "Titan Workshop"
 }

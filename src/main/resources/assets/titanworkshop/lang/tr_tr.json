@@ -1,4 +1,12 @@
 {
   "item.titanworkshop.titan_watch": "Titan Saati",
-  "entity.titanworkshop.titan": "Titan"
+  "entity.titanworkshop.titan": "Titan",
+  "config.titanworkshop.title": "Titan Workshop Ayarları",
+  "config.titanworkshop.steering.camera": "Yönlendirme: Kamerayı takip et",
+  "config.titanworkshop.steering.keys": "Yönlendirme: A/D tuşları",
+  "config.titanworkshop.drive_speed": "Sürüş hızı: %%%s",
+  "config.titanworkshop.turn_speed": "Dönüş hızı: %s",
+  "config.titanworkshop.keys": "Tuş atamaları...",
+  "key.titanworkshop.call": "Titanı çağır",
+  "key.category.titanworkshop.main": "Titan Workshop"
 }

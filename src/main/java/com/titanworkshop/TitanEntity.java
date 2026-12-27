@@ -41,17 +41,23 @@ public class TitanEntity extends IronGolem {
     @Override
     protected void tickRidden(Player player, Vec3 input) {
         super.tickRidden(player, input);
-        setRot(player.getYRot(), player.getXRot() * 0.5F);
+        TitanConfig config = TitanConfig.INSTANCE;
+        float yaw = config.cameraSteering
+                ? player.getYRot()
+                : getYRot() - player.xxa * config.turnSpeed;
+        setRot(yaw, player.getXRot() * 0.5F);
         yRotO = yBodyRot = yHeadRot = getYRot();
     }
 
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 input) {
-        return new Vec3(player.xxa * 0.5F, 0.0, player.zza);
+        float strafe = TitanConfig.INSTANCE.cameraSteering ? player.xxa * 0.5F : 0.0F;
+        return new Vec3(strafe, 0.0, player.zza);
     }
 
     @Override
     protected float getRiddenSpeed(Player player) {
-        return (float) getAttributeValue(Attributes.MOVEMENT_SPEED);
+        return (float) getAttributeValue(Attributes.MOVEMENT_SPEED)
+                * TitanConfig.INSTANCE.driveSpeed / 100.0F;
     }
 }

@@ -1,12 +1,17 @@
 package com.titanworkshop;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -33,8 +38,22 @@ public class TitanWorkshop implements ModInitializer {
                 .add(Attributes.FALL_DAMAGE_MULTIPLIER, 0.0));
 
         ResourceKey<Item> watchKey = ResourceKey.create(Registries.ITEM, id("titan_watch"));
-        Registry.register(BuiltInRegistries.ITEM, watchKey,
+        Item watch = Registry.register(BuiltInRegistries.ITEM, watchKey,
                 new TitanWatchItem(new Item.Properties().setId(watchKey).stacksTo(1)));
+
+        // Hotkey call: only works if the player carries the watch
+        PayloadTypeRegistry.playC2S().register(CallTitanPayload.TYPE, CallTitanPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(CallTitanPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            Inventory inventory = player.getInventory();
+            for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+                ItemStack stack = inventory.getItem(slot);
+                if (stack.is(watch)) {
+                    TitanWatchItem.summon(player.level(), player, stack);
+                    return;
+                }
+            }
+        });
     }
 
     public static Identifier id(String path) {

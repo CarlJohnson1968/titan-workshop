@@ -1,4 +1,12 @@
 {
   "item.titanworkshop.titan_watch": "Часы Титана",
-  "entity.titanworkshop.titan": "Титан"
+  "entity.titanworkshop.titan": "Титан",
+  "config.titanworkshop.title": "Настройки Titan Workshop",
+  "config.titanworkshop.steering.camera": "Управление: за камерой",
+  "config.titanworkshop.steering.keys": "Управление: клавиши A/D",
+  "config.titanworkshop.drive_speed": "Скорость: %s%%",
+  "config.titanworkshop.turn_speed": "Скорость поворота: %s",
+  "config.titanworkshop.keys": "Управление клавишами...",
+  "key.titanworkshop.call": "Вызвать Титана",
+  "key.category.titanworkshop.main": "Titan Workshop"
 }
