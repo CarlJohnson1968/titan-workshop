@@ -1,0 +1,31 @@
+name: release
+on:
+  push:
+    branches: [main, titan-v0.1]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: chmod +x ./gradlew && ./gradlew build
+      - name: create release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^version=' gradle.properties | cut -d= -f2)
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION already released"
+            exit 0
+          fi
+          gh release create "v$VERSION" "build/libs/titan-workshop-$VERSION.jar" \
+            --target "$GITHUB_SHA" --title "Titan Workshop $VERSION" \
+            --notes "For Minecraft 1.21.11 (Fabric). Requires Fabric API. Mod Menu is optional. Press G with the Titan Watch to call your Titan."
